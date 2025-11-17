@@ -1,0 +1,275 @@
+.stories-section {
+  width: 100%;
+  height: 650px;
+  background: white;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  margin-top: 40px;
+}
+
+.stories-container {
+  width: 90%;
+  max-width: 1400px;
+  height: 600px;
+  margin: 0 auto;
+  position: relative;
+  overflow: visible;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.stories-slider {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.6s ease-in-out;
+  height: 100%;
+  width: 100%;
+}
+
+.story-slide {
+  min-width: 80%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 60px;
+  background: #000;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+
+.story-slide img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  border-radius: 16px;
+}
+
+.story-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  color: white;
+}
+
+.story-category {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.story-title {
+  font-size: 48px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: white;
+  line-height: 1.2;
+}
+
+.story-subtitle {
+  font-size: 20px;
+  font-weight: 400;
+  margin-bottom: 8px;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.story-description {
+  font-size: 16px;
+  font-weight: 400;
+  margin-bottom: 24px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* === Tesla Buttons (Same as Hero Section) === */
+.story-buttons {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.story-buttons .btn-primary,
+.story-buttons .btn-secondary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  padding: 12px 50px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+  min-width: 180px;
+  height: 45px;
+  box-sizing: border-box;
+  line-height: 20px;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Primary Tesla Blue */
+.story-buttons .btn-primary {
+  background-color: #3e6ae1 !important;
+  color: #ffffff !important;
+  border: 2px solid #3e6ae1 !important;
+}
+
+/* Secondary White Button */
+.story-buttons .btn-secondary {
+  background-color: #ffffff !important;
+  color: #3e6ae1 !important;
+  border: 2px solid #ffffff !important;
+}
+
+/* === Subtle Hover === */
+.story-buttons .btn-primary:hover {
+  background-color: #345bd4 !important; /* slightly darker blue */
+  border-color: #345bd4 !important;
+  color: #ffffff !important;
+}
+
+.story-buttons .btn-secondary:hover {
+  background-color: #f5f5f5 !important; /* light gray tint */
+  border-color: #f5f5f5 !important;
+  color: #3e6ae1 !important;
+}
+
+/* Prevent any unwanted focus/active styles */
+.story-buttons .btn-primary:focus,
+.story-buttons .btn-primary:active,
+.story-buttons .btn-secondary:focus,
+.story-buttons .btn-secondary:active {
+  box-shadow: none !important;
+  outline: none !important;
+  transform: none !important;
+}
+
+/* === Slider Dots === */
+.slider-dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  z-index: 20;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #666666;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dot.active {
+  background: #000000;
+  width: 32px;
+  border-radius: 6px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .stories-section {
+    height: 580px;
+  }
+
+  .stories-container {
+    height: 500px;
+  }
+
+  .story-slide {
+    padding: 40px;
+  }
+
+  .story-title {
+    font-size: 36px;
+  }
+
+  .story-subtitle {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .stories-section {
+    height: 500px;
+    padding: 0 12px;
+  }
+
+  .stories-container {
+    height: 400px;
+  }
+
+  .story-slide {
+    padding: 24px;
+    min-width: 90%;
+  }
+
+  .story-title {
+    font-size: 28px;
+  }
+
+  .story-subtitle {
+    font-size: 16px;
+  }
+
+  .story-description {
+    font-size: 14px;
+  }
+
+  .story-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .story-buttons .btn-primary,
+  .story-buttons .btn-secondary {
+    width: 100%;
+    padding: 10px 24px;
+    min-width: auto;
+  }
+
+  .slider-dots {
+    bottom: 15px;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+  }
+
+  .dot.active {
+    width: 26px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stories-section {
+    height: 480px;
+  }
+  
+  .stories-container {
+    height: 380px;
+  }
+  
+  .slider-dots {
+    bottom: 10px;
+    gap: 12px;
+  }
+}

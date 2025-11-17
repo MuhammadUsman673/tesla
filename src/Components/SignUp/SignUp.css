@@ -1,0 +1,254 @@
+.stories-section {
+  width: 100%;
+  height: 650px;
+  background: white;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  margin-top: 40px;
+}
+
+.stories-container {
+  width: 90%;
+  max-width: 1400px;
+  height: 600px;
+  margin: 0 auto;
+  position: relative;
+  overflow: visible;
+}
+
+.stories-slider {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.6s ease-in-out;
+  height: 100%;
+}
+
+.story-slide {
+  min-width: 80%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 60px;
+  background: #000;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+
+.story-slide img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  border-radius: 16px;
+}
+
+.story-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  color: white;
+}
+
+.story-category {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.story-title {
+  font-size: 48px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: white;
+  line-height: 1.2;
+}
+
+.story-subtitle {
+  font-size: 20px;
+  font-weight: 400;
+  margin-bottom: 8px;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.story-description {
+  font-size: 16px;
+  font-weight: 400;
+  margin-bottom: 24px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.story-buttons {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 12px 32px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: capitalize;
+  min-width: 140px;
+}
+
+/* TESLA COLORS - SAME AS HERO SECTION */
+.btn-primary {
+  background: #171a20 !important;
+  color: white !important;
+}
+
+.btn-primary:hover {
+  background: #000000 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.65) !important;
+  color: #393c41 !important;
+  backdrop-filter: blur(8px);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.85) !important;
+  color: #171a20 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Dots below pictures */
+.slider-dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  z-index: 20;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #666666;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dot.active {
+  background: #000000;
+  width: 32px;
+  border-radius: 6px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .stories-section {
+    height: 580px;
+  }
+
+  .stories-container {
+    height: 500px;
+  }
+
+  .story-slide {
+    padding: 40px;
+  }
+
+  .story-title {
+    font-size: 36px;
+  }
+
+  .story-subtitle {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .stories-section {
+    height: 500px;
+    padding: 0 12px;
+  }
+
+  .stories-container {
+    height: 400px;
+  }
+
+  .story-slide {
+    padding: 24px;
+    min-width: 90%;
+  }
+
+  .story-title {
+    font-size: 28px;
+  }
+
+  .story-subtitle {
+    font-size: 16px;
+  }
+
+  .story-description {
+    font-size: 14px;
+  }
+
+  .story-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    padding: 10px 24px;
+    min-width: auto;
+  }
+
+  .slider-dots {
+    bottom: 15px;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+  }
+
+  .dot.active {
+    width: 26px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stories-section {
+    height: 480px;
+  }
+  
+  .stories-container {
+    height: 380px;
+  }
+  
+  .slider-dots {
+    bottom: 10px;
+    gap: 12px;
+  }
+}

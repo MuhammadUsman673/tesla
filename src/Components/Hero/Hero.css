@@ -1,0 +1,240 @@
+.hero {
+  position: relative;
+  top: 0;
+  width: 100%;
+  height: 78vh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f5f5f5 0%, #e8e8e8 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  text-align: center;
+  padding: 0 20px;
+  margin-top: 50px;
+}
+
+.hero-title {
+  font-size: 42px;
+  font-weight: 700;
+  color: white;
+  margin: 0 0 20px 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ✅ Same-size, perfectly centered Tesla buttons */
+.hero .btn-primary,
+.hero .btn-secondary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  padding: 12px 50px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+  min-width: 180px;
+  height: 45px;
+  box-sizing: border-box;
+  line-height: 20px;
+  transition: none !important;
+}
+
+/* Blue Tesla Button */
+.hero .btn-primary {
+  background-color: #3e6ae1 !important;
+  color: #ffffff !important;
+  border: 2px solid #3e6ae1 !important;
+}
+
+/* White Tesla Button */
+.hero .btn-secondary {
+  background-color: #ffffff !important;
+  color: #3e6ae1 !important;
+  border: 2px solid #ffffff !important;
+}
+
+/* 🚫 Disable all hover/focus/active effects */
+.hero .btn-primary:hover,
+.hero .btn-primary:focus,
+.hero .btn-primary:active,
+.hero .btn-secondary:hover,
+.hero .btn-secondary:focus,
+.hero .btn-secondary:active {
+  background-color: inherit !important;
+  color: inherit !important;
+  border-color: inherit !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* ---- SLIDER ---- */
+.hero-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.slider-wrapper {
+  display: flex;
+  height: 100%;
+  transition: transform 0.6s ease-in-out;
+}
+
+.slide {
+  min-width: 100%;
+  height: 100%;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.slider-btn-prev {
+  left: 30px;
+}
+
+.slider-btn-next {
+  right: 30px;
+}
+
+.slider-dots {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  border: none;
+  cursor: pointer;
+}
+
+.dot.active {
+  background: white;
+  width: 12px;
+  height: 12px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .hero {
+    height: 70vh;
+  }
+
+  .hero-title {
+    font-size: 32px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    gap: 16px;
+  }
+
+  .hero .btn-primary,
+  .hero .btn-secondary {
+    width: 100%;
+  }
+}
+
+/* === Tesla Buttons (Clean, Subtle Hover) === */
+.hero .btn-primary,
+.hero .btn-secondary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  padding: 12px 50px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+  min-width: 180px;
+  height: 45px;
+  box-sizing: border-box;
+  line-height: 20px;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Primary (Tesla Blue) */
+.hero .btn-primary {
+  background-color: #3e6ae1 !important;
+  color: #ffffff !important;
+  border: 2px solid #3e6ae1 !important;
+}
+
+/* White Secondary Button */
+.hero .btn-secondary {
+  background-color: #ffffff !important;
+  color: #3e6ae1 !important;
+  border: 2px solid #ffffff !important;
+}
+
+/* === Subtle Hover Effect === */
+.hero .btn-primary:hover {
+  background-color: #345bd4 !important; /* slightly darker blue */
+  border-color: #345bd4 !important;
+  color: #ffffff !important;
+}
+
+.hero .btn-secondary:hover {
+  background-color: #f5f5f5 !important; /* very light gray tint */
+  border-color: #f5f5f5 !important;
+  color: #3e6ae1 !important;
+}
+
+/* Prevent unwanted shadow or scale from other styles */
+.hero .btn-primary:focus,
+.hero .btn-primary:active,
+.hero .btn-secondary:focus,
+.hero .btn-secondary:active {
+  box-shadow: none !important;
+  outline: none !important;
+  transform: none !important;
+}
